@@ -1,0 +1,59 @@
+# SYSTEM WORKSPACE RULES: SITE #02 - US 1099 INDEPENDENT CONTRACTOR INVOICE ENGINE
+
+**Architect Profile:** Aditya Nandagiri (Tech Entrepreneur & Secure Systems Specialist)
+**Target Market:** United States B2B / High-Intent Independent Contractors (Premium CPC Ad Distribution)
+
+---
+
+## 1. CORE OPERATIONAL PARADIGM & VALUE PROPOSITION
+
+This is not a generic text-based invoice template block. This application operates as a standalone, client-side, zero-latency financial ledger processing engine. It addresses "Chat fatigue" and AI conversational friction by providing an instantaneous UI built specifically for US independent contractors to model self-employment taxes, clear active session states instantly, and extract structured data objects seamlessly.
+
+To protect corporate compliance and pass rigorous financial data privacy parameters, all calculations, data handling, and document processing MUST execute 100% locally within the client's browser memory layer. No external telemetry or remote server database storage logging is permitted.
+
+---
+
+## 2. ADVANCED INTERACTIVE FEATURE UTILITIES (MUST IMPLEMENT)
+
+To maximize user session duration (dwell time) and provide definitive utility over conversational AI engines, you must natively build the following custom control nodes:
+
+1. **Dynamic Line-Item Engine:** Users can seamlessly adjust billable hours and rates with live, instant state recalculations across the entire balance sheet.
+2. **"Copy Financial Ledger Summary":** A prominent, single-click button that aggregates the complete financial report (Gross Subtotal, Estimated SE Tax Holdback, and Adjusted Net Take-Home) into a beautifully formatted, clear-text table onto the clipboard.
+3. **"Export Raw Structured JSON":** Allows the user to download a clean, structured `.json` data file of their entire invoice ledger configuration, enabling them to back up data locally or parse it using custom command-line financial scripts.
+4. **"Reset Canvas Engine":** A rapid structural clearing utility that wipes local state variables and restores the default line item matrix instantly without requiring a full browser window reload.
+5. **Native Page Break Printing:** Custom print CSS media tags (`@media print`) that strip out the header ad slots, background canvas colors, and action buttons dynamically when `window.print()` is fired—leaving a pixel-perfect, minimalist corporate invoice page.
+
+---
+
+## 3. STRUCTURAL & MOBILE-FIRST TECHNICAL SPECIFICATIONS
+
+- **Layout Architecture:** Use a strict 2-column dashboard layout on desktop screens (`md:grid-cols-3` split where the editor takes 2 columns and the calculation matrix card takes 1 column).
+- **Mobile Collapsing Protocol:** On viewports under 768px (`grid-cols-1`), the main editor must stack cleanly on top, and the interactive calculation card must anchor immediately below it.
+- **Viewport Constraints:** Explicitly export the absolute responsive viewport meta configuration to freeze scaling boundaries and protect AdSense layout slots from breaking during zoom actions:
+
+```typescript
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+```
+
+- **AdSense Zero-CLS Mapping:** Dedicate explicitly sized blocks for `#adsense-above-fold` and `#adsense-inline-mid` with rigid layout parameters to ensure layout shifts are mathematically impossible.
+- **Color Identity Matrix:** Built as a dark-mode engineering canvas using rich midnight slate profiles (`#0b0f19`), deep slate gray boundaries, high-contrast text layers (`#f1f5f9`), and warm amber accents (`#f59e0b`) on active numerical calculation points.
+
+---
+
+## 4. IRONCLAD BRAND VERIFICATION REQUISITE (THE E-E-A-T SHIELD)
+
+Inject the exact `E_E_A_T_GlobalShieldFooter` semantic validation component inside the master global layout footer layer without functional alterations. See `src/components/EeatFooter.tsx`.
+
+---
+
+## 5. ENGINEERING DISCIPLINE
+
+- Strict TypeScript with explicit interfaces. Never use `any`.
+- Full end-to-end implementations—no TODO or stub logic.
+- Apply `overflow-x-hidden` on `<body>`.
+- String and numeric output regions must use `break-all` or controlled overflow on mobile.

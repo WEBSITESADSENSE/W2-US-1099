@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+body {
+  background: #0b0f19;
+  color: #f1f5f9;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+@media print {
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  #adsense-above-fold,
+  #adsense-inline-mid {
+    display: none !important;
+  }
+
+  .print-invoice-surface {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+    break-inside: avoid;
+  }
+
+  .print-invoice-surface input,
+  .print-invoice-surface textarea {
+    border: none !important;
+    background: transparent !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    resize: none !important;
+  }
+
+  .print-hide-value {
+    color: #0f172a !important;
+  }
+
+  .calc-matrix-card {
+    display: none !important;
+  }
+
+  .invoice-print-header {
+    display: block !important;
+    border-bottom: 2px solid #0f172a;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+}
