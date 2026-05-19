@@ -12,53 +12,157 @@ body {
     sans-serif;
 }
 
+/* ─── Print: client invoice only (no app chrome, tax tools, or E-E-A-T) ─── */
 @media print {
   @page {
-    margin: 0.75in;
+    margin: 0.65in;
     size: letter;
   }
 
+  html,
   body {
     background: #ffffff !important;
     color: #0f172a !important;
     overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
   }
 
+  /* Hide entire interactive workspace */
   .no-print,
   #adsense-above-fold,
-  #adsense-inline-mid {
+  #adsense-inline-mid,
+  main.screen-workspace {
     display: none !important;
   }
 
-  .print-invoice-surface {
-    background: #ffffff !important;
-    border: none !important;
-    box-shadow: none !important;
-    color: #0f172a !important;
-    break-inside: avoid;
-  }
-
-  .print-invoice-surface input,
-  .print-invoice-surface textarea {
-    border: none !important;
-    background: transparent !important;
-    color: #0f172a !important;
-    padding: 0 !important;
-    resize: none !important;
-  }
-
-  .print-hide-value {
-    color: #0f172a !important;
-  }
-
-  .calc-matrix-card {
-    display: none !important;
-  }
-
-  .invoice-print-header {
+  /* Show dedicated print document only */
+  .print-invoice-document {
     display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .print-invoice-header {
     border-bottom: 2px solid #0f172a;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
     padding-bottom: 0.75rem;
+  }
+
+  .print-invoice-title {
+    font-size: 22pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin: 0;
+  }
+
+  .print-invoice-meta {
+    margin: 0.35rem 0 0;
+    font-size: 10pt;
+    color: #334155;
+  }
+
+  .print-invoice-terms {
+    margin: 0.5rem 0 0;
+    font-size: 9.5pt;
+    color: #475569;
+  }
+
+  .print-invoice-parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .print-party-label {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin: 0 0 0.35rem;
+  }
+
+  .print-party-name {
+    font-size: 12pt;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .print-party-address {
+    margin: 0.25rem 0 0;
+    white-space: pre-wrap;
+    color: #334155;
+    font-size: 10pt;
+  }
+
+  .print-line-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+  }
+
+  .print-line-table th,
+  .print-line-table td {
+    border: 1px solid #cbd5e1;
+    padding: 0.45rem 0.55rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-line-table th {
+    background: #f8fafc;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+  }
+
+  .print-line-table td:nth-child(2),
+  .print-line-table td:nth-child(3),
+  .print-line-table td:nth-child(4),
+  .print-line-table th:nth-child(2),
+  .print-line-table th:nth-child(3),
+  .print-line-table th:nth-child(4) {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .print-line-table tfoot td {
+    border-top: 2px solid #0f172a;
+    font-weight: 700;
+  }
+
+  .print-total-label {
+    text-align: right !important;
+    font-size: 10pt;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .print-total-value {
+    font-size: 12pt;
+  }
+
+  .print-notes {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .print-notes p {
+    margin: 0.25rem 0 0;
+    white-space: pre-wrap;
   }
 }

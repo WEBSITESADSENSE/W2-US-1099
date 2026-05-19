@@ -24,7 +24,9 @@ export default function RootLayout({
     <html lang="en" className="h-full scroll-smooth">
       <body className="flex min-h-full flex-col overflow-x-hidden bg-[#0b0f19] text-[#f1f5f9] antialiased">
         {children}
-        <E_E_A_T_GlobalShieldFooter />
+        <div className="no-print">
+          <E_E_A_T_GlobalShieldFooter />
+        </div>
       </body>
     </html>
   );

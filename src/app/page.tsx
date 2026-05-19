@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import type { InvoiceLedgerState, InvoiceLineItem } from "@/types/invoice";
+import { PrintInvoiceDocument } from "@/components/PrintInvoiceDocument";
 import {
   buildExportPayload,
   buildLedgerClipboardSummary,
@@ -145,9 +146,11 @@ export default function InvoiceEnginePage() {
 
   return (
     <PageShell>
+      <PrintInvoiceDocument ledger={ledger} />
+
       <AdSlotAbove />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-10">
+      <main className="screen-workspace no-print mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-10">
         <header className="no-print mb-6 border-l-4 border-amber-500 pl-4">
           <p className="text-[11px] font-semibold tracking-[0.28em] text-amber-400 uppercase">
             Client-Side Ledger · Zero Server Persistence
@@ -179,13 +182,6 @@ export default function InvoiceEnginePage() {
             className="print-invoice-surface md:col-span-2 space-y-5 rounded-2xl border border-slate-800 bg-[#0f141f] p-5 shadow-xl"
             aria-label="Invoice editor"
           >
-            <div className="invoice-print-header hidden">
-              <h2 className="text-xl font-bold text-slate-900">INVOICE</h2>
-              <p className="text-sm text-slate-600">
-                #{ledger.invoiceNumber || "—"} · {ledger.invoiceDate}
-              </p>
-            </div>
-
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Invoice #" value={ledger.invoiceNumber} onChange={(v) => updateLedger("invoiceNumber", v)} />
               <Field label="Invoice date" value={ledger.invoiceDate} onChange={(v) => updateLedger("invoiceDate", v)} type="date" />
