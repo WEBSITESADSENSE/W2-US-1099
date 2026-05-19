@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   title: "US 1099 Independent Contractor Invoice Engine | Local Ledger",
   description:
     "Client-side US contractor invoice builder with live SE tax holdback modeling, clipboard ledger export, and print-ready corporate invoices.",
+  icons: {
+    icon: [{ url: "/brand/logo-mark.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/brand/logo-mark.svg", type: "image/svg+xml" }],
+  },
 };
 
 export default function RootLayout({

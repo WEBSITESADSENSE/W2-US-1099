@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import type { InvoiceLedgerState, InvoiceLineItem } from "@/types/invoice";
+import { BrandLogo } from "@/components/BrandLogo";
 import { PrintInvoiceDocument } from "@/components/PrintInvoiceDocument";
 import {
   buildExportPayload,
@@ -151,17 +152,25 @@ export default function InvoiceEnginePage() {
       <AdSlotAbove />
 
       <main className="screen-workspace no-print mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-10">
-        <header className="no-print mb-6 border-l-4 border-amber-500 pl-4">
-          <p className="text-[11px] font-semibold tracking-[0.28em] text-amber-400 uppercase">
-            Client-Side Ledger · Zero Server Persistence
-          </p>
-          <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-50 md:text-3xl">
-            US 1099 Independent Contractor Invoice Engine
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-            Model billable work, project IRS self-employment holdbacks, and export a
-            print-ready corporate invoice — entirely inside your browser memory.
-          </p>
+        <header className="no-print mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+          <div
+            className="flex shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-[#0f141f] p-2.5 shadow-[0_0_0_1px_rgba(245,158,11,0.12)]"
+            aria-hidden="true"
+          >
+            <BrandLogo size={48} />
+          </div>
+          <div className="min-w-0 border-l-4 border-amber-500 pl-4">
+            <p className="text-[11px] font-semibold tracking-[0.28em] text-amber-400 uppercase">
+              Client-Side Ledger · Zero Server Persistence
+            </p>
+            <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-50 md:text-3xl">
+              US 1099 Independent Contractor Invoice Engine
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+              Model billable work, project IRS self-employment holdbacks, and export a
+              print-ready corporate invoice — entirely inside your browser memory.
+            </p>
+          </div>
         </header>
 
         <div className="no-print mb-6 flex flex-wrap gap-2">
